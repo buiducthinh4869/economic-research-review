@@ -45,12 +45,13 @@ function wire() { const r = $('#pi'); if (!r) return; const go = () => { const p
 const tag = id => `<span class="tag${opened(id) ? ' open' : ''}">${opened(id) ? 'Đã mở' : 'Chưa mở'}</span>`;
 const meta = p => `<p class="meta">${tag(p.id)}<span>${p.f}</span><span>${p.d}</span><span>${D[p.id].mins} phút</span></p>`;
 
+const scene = (id, words) => { const c = $('#scene'); c.dataset.scene = id; c.dataset.words = words === false ? 'no' : 'yes'; };
 const views = {
   '': () => {
-    lead.innerHTML = `<div class="hero"><div><h1>Năm câu hỏi đáng đọc, dù câu trả lời là gì</h1><p>Chọn từ 25 working paper NBER theo câu hỏi và thiết kế, không theo kết quả. ${B.label}.</p></div><ul class="how"><li><b>Đọc câu đố</b>Paper chất vấn điều gì, và tách nguyên nhân bằng cách nào.</li><li><b>Đoán kết quả</b>Mỗi câu trả lời đều có một ý nghĩa.</li><li><b>Mở bìa và mang về</b>Một bài học thiết kế cho nghiên cứu của bạn.</li></ul></div>`;
+    scene('city'); lead.innerHTML = `<div class="hero"><div><h1>Năm câu hỏi đáng đọc, dù câu trả lời là gì</h1><p>Chọn từ 25 working paper NBER theo câu hỏi và thiết kế, không theo kết quả. ${B.label}.</p></div></div>`; const how = `<ul class="how"><li><b>Đọc câu đố</b>Paper chất vấn điều gì, và tách nguyên nhân bằng cách nào.</li><li><b>Đoán kết quả</b>Mỗi câu trả lời đều có một ý nghĩa.</li><li><b>Mở bìa và mang về</b>Một bài học thiết kế cho nghiên cứu của bạn.</li></ul>`;
     const [f, ...r] = picks;
-    main.innerHTML = `<div class="feat"><a class="card" href="#${f.id}">${meta(f)}<h2 class="q">${m(f.q)}</h2><p class="hk">${D[f.id].hook}</p><p class="take"><b>Bài học thiết kế</b>${D[f.id].lesson[0]}</p><span class="go">Đọc và đoán</span></a>${figure(f.id)}</div>
-      <div class="grid">${r.map(p => `<a class="card" href="#${p.id}">${meta(p)}<h2 class="q">${m(p.q)}</h2><p class="hk">${D[p.id].hook}</p><p class="take"><b>Bài học thiết kế</b>${D[p.id].lesson[0]}</p></a>`).join('')}</div>`;
+    main.innerHTML = `${how}<a class="card feat" href="#${f.id}"><canvas data-scene="${f.id}" data-low="300" aria-hidden="true"></canvas><div>${meta(f)}<h2 class="q">${m(f.q)}</h2><p class="hk">${D[f.id].hook}</p><p class="take"><b>Bài học thiết kế</b>${D[f.id].lesson[0]}</p><span class="go">Đọc và đoán</span></div></a>
+      <div class="grid">${r.map(p => `<a class="card" href="#${p.id}"><canvas data-scene="${p.id}" data-mode="full" data-play="hover" aria-hidden="true"></canvas>${meta(p)}<h2 class="q">${m(p.q)}</h2><p class="hk">${D[p.id].hook}</p><p class="take"><b>Bài học thiết kế</b>${D[p.id].lesson[0]}</p></a>`).join('')}</div>`;
   },
   'ca-dot': () => {
     const by = k => P.filter(p => verdict(p) === k);
@@ -84,6 +85,7 @@ const views = {
 };
 
 function paper(p) {
+  scene(p.id);
   const d = D[p.id], s = S[p.id] || {}, done = opened(p.id), nx = picks[(picks.indexOf(p) + 1) % picks.length], R = d.result;
   lead.innerHTML = `<h1>${m(p.q)}</h1><p class="hook">${d.hook}</p><p class="by"><strong>${p.t}</strong><br>${p.a}</p><ul class="facts"><li>${p.f}</li><li>${p.d}</li><li>Đọc trong ${d.mins} phút</li><li>${d.depth}</li><li><a href="${link(p)}">${p.id} trên NBER</a></li></ul>`;
   const seg = (k, l) => `<div class="seg" data-k="${k}">${l.map((x, j) => `<button type="button" aria-pressed="${s[k] === j}">${x}</button>`).join('')}</div>`;
@@ -105,18 +107,22 @@ function paper(p) {
     <div class="pager" style="margin-top:40px"><a href="#">Cả năm câu hỏi</a><a href="#${nx.id}">${bare(nx.q)}</a></div></div></div>`;
   wire();
   $$('[data-to]').forEach(b => b.onclick = () => $('#' + b.dataset.to).scrollIntoView({ block: 'start' }));
-  $$('[data-g]').forEach(b => b.onclick = () => { save(p.id, { guess: +b.dataset.g }); paper(p); $('.res').focus({ preventScroll: true }); $('#gs').scrollIntoView({ block: 'start' }); });
+  $$('[data-g]').forEach(b => b.onclick = async () => { save(p.id, { guess: +b.dataset.g }); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { b.classList.add('mine'); $('.seal').scrollIntoView({ block: 'center' }); await $('.seal').animate([{ transform: 'none', opacity: 1 }, { transform: 'perspective(900px) rotateX(-78deg)', opacity: .1 }], { duration: 480, easing: 'ease-in' }).finished; } paper(p); mountScenes(); $('.res').focus({ preventScroll: true }); $('#gs').scrollIntoView({ block: 'start' }); });
   $$('.seg button').forEach(b => b.onclick = () => { const x = b.parentNode, c = [...x.children]; save(p.id, { [x.dataset.k]: c.indexOf(b) }); c.forEach(y => y.setAttribute('aria-pressed', y === b)); });
   if (done) { $('#note').oninput = e => save(p.id, { note: e.target.value }); $('#redo').onclick = () => { delete S[p.id].guess; store(); paper(p); $('#gs').scrollIntoView(); }; }
 }
 
 function route() {
   const h = location.hash.slice(1); if (h === 'main') return;
+  scene('city', false);
   const p = picks.find(x => x.id === h);
   p ? paper(p) : (views[h] || views[''])(); if (!p) wire();
   document.title = bare(p ? p.q : lead.querySelector('h1').textContent) + ' | Tuyển đọc Nghiên cứu Kinh tế';
   $$('nav a').forEach(a => a.getAttribute('href') === '#' + (p || !views[h] ? '' : h) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  scrollTo(0, 0);
+  const low = !h || p || !views[h]; $('.cover').classList.toggle('tall', !!low); $('#scene').dataset.low = low ? 300 : 190;
+  scrollTo(0, 0); mountScenes(); bar();
 }
+const bar = () => { const h = document.documentElement; $('#prog').style.transform = `scaleX(${h.scrollTop / Math.max(1, h.scrollHeight - innerHeight)})`; };
+addEventListener('scroll', bar, { passive: true });
 addEventListener('hashchange', route); route();
 }
