@@ -1,5 +1,9 @@
-title.tsv lần 1 HTTP Error 400: Bad Request
-title.tsv lần 2 HTTP Error 400: Bad Request
-title.tsv lần 3 HTTP Error 400: Bad Request
-title.tsv lần 4 HTTP Error 400: Bad Request
-Không tải được title.tsv
+title.tsv 126249 ['paper', 'title'] ['f247868', 'Information Extraction with AI: Documenting Natural Disasters in the United  States Since the 18th Century']
+date.tsv 126249 ['paper', 'issue_date'] ['f247868', '0000-00-00']
+abs.tsv 126249 ['paper', 'abstract'] ['f247868', 'AI models are increasingly used to extract information at scale from\\nunstructured data, such as text or images, with the goal of transforming\\nthis information into data for economic analysis. A common limitation\\nof these approaches is a lack of reproducibility. This paper develops a\\n\\nsimple conceptual framework that can be used across AI models for in-\\nformation extraction, both with open-source and closed-source models.\\n\\nThe resulting pipeline is applied to millions of documents to build a novel\\nopen-source dataset of natural disasters and their impact in the United\\nStates at a granular level since the 18th century.']
+auths.tsv 299068 ['paper', 'name'] ['w35507', 'NULL']
+prog.tsv 73776 ['paper', 'program'] ['s24236', 'EH']
+jel.tsv 121560 ['paper', 'jel'] ['s24236', 'I18']
+published.tsv 27977 ['paper', 'published_text'] ['w30826', 'Lauren H Cohen & Umit G Gurun & N Bugra Ozel & Manju Puri, 2027. "Too Many Managers: The Strategic Use of Titles to Avoid Overtime Payments," The Review of Financial Studies, vol 40(1), pages 142-185.']
+36234 paper; 22449 tác giả; chương trình: ['LS', 'TWP', 'EH', 'EFG', 'ME', 'AG', 'ITI', 'IFM', 'PE', 'LE', 'CH', 'IO', 'EEE', 'PR', 'DEV', 'CF', 'POL', 'DAE', 'ED', 'AP']
+không rõ ngày: 0 không abstract: 0
