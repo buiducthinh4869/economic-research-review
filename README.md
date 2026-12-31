@@ -13,3 +13,5 @@ Website chọn paper NBER theo câu hỏi và thiết kế. Kết quả được
 Xem trên máy: mở `index.html`. Đưa lên web: Settings, Pages, chọn nhánh `main`, thư mục gốc.
 
 Bản quyền paper thuộc về tác giả. Trang này không thuộc NBER.
+
+Mỗi lần sửa CSS, JS hoặc dữ liệu: tăng số `?v=` trong `index.html` để trình duyệt không dùng bản cũ.
