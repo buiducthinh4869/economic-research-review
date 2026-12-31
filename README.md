@@ -1,4 +1,4 @@
-# nber-reader
+# Tuyển đọc Nghiên cứu Kinh tế
 
 Website chọn paper NBER theo câu hỏi và thiết kế. Kết quả được che cho đến khi người đọc đoán.
 

@@ -80,7 +80,7 @@ function route() {
   const p = picks.find(x => x.id === h);
   lead.className = p ? 'wrap paper' : 'wrap';
   p ? paper(p) : (views[h] || views[''])();
-  document.title = (p ? p.q : lead.querySelector('h1').textContent) + ' | Hỏi trước, đáp sau';
+  document.title = (p ? p.q : lead.querySelector('h1').textContent) + ' | Tuyển đọc Nghiên cứu Kinh tế';
   document.querySelectorAll('nav a').forEach(a => a.getAttribute('href') === '#' + (p || !views[h] ? '' : h) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   scrollTo(0, 0);
 }
