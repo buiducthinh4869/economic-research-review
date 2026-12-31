@@ -7,5 +7,5 @@ jel.tsv 121560 ['paper', 'jel'] ['s24236', 'I18']
 published.tsv 27977 ['paper', 'published_text'] ['w30826', 'Lauren H Cohen & Umit G Gurun & N Bugra Ozel & Manju Puri, 2027. "Too Many Managers: The Strategic Use of Titles to Avoid Overtime Payments," The Review of Financial Studies, vol 40(1), pages 142-185.']
 ref.tsv 126249 ['paper', 'author', 'title', 'issue_date', 'doi'] ['f247868', 'Friedrich Geiecke']
 không tác giả: [156, 7255, 7436, 13800, 21929] 5
-36233 paper; 23332 tác giả; chương trình: ['TWP', 'LS', 'EH', 'EFG', 'ME', 'AG', 'ITI', 'IFM', 'PE', 'LE', 'CH', 'IO', 'EEE', 'PR', 'DEV', 'CF', 'POL', 'DAE', 'ED', 'AP']
+36233 paper; 23331 tác giả; chương trình: ['TWP', 'LS', 'EH', 'EFG', 'ME', 'AG', 'ITI', 'IFM', 'PE', 'LE', 'CH', 'IO', 'EEE', 'PR', 'DEV', 'CF', 'POL', 'DAE', 'ED', 'AP']
 không rõ ngày: 0 không abstract: 0
