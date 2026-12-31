@@ -15,3 +15,9 @@ Xem trên máy: mở `index.html`. Đưa lên web: Settings, Pages, chọn nhán
 Bản quyền paper thuộc về tác giả. Trang này không thuộc NBER.
 
 Mỗi lần sửa CSS, JS hoặc dữ liệu: tăng số `?v=` trong `index.html` để trình duyệt không dùng bản cũ.
+
+## Dữ liệu và cập nhật
+
+- `scripts/fetch.py` tải metadata chính thức của NBER, chạy tự động mỗi thứ Hai qua GitHub Actions (`.github/workflows/update.yml`). Chạy tay: tab Actions, chọn "Cập nhật dữ liệu NBER", Run workflow.
+- `db/index.json`: toàn bộ working paper để tìm và lọc. `db/abs/`: abstract, tải khi mở từng bài.
+- `kho.js`: trang Kho nghiên cứu và bộ lọc. Phương pháp và khu vực được nhận diện bằng từ khóa trong tiêu đề và abstract.

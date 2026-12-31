@@ -47,11 +47,13 @@ REGIONS = [
 JOURNALS = [("AER", r"american economic review(?!: insights)|\baer\b(?!: insights)"), ("QJE", r"quarterly journal of economics"), ("JPE", r"journal of political economy(?!:? ?(micro|macro))"),
  ("ECMA", r"econometrica"), ("ReStud", r"review of economic studies"), ("AER: Insights", r"american economic review: insights|aer: insights"),
  ("AEJ", r"american economic journal"), ("REStat", r"review of economics and statistics"), ("JF", r"journal of finance"), ("JFE", r"journal of financial economics"), ("RFS", r"review of financial studies"),
- ("JEEA", r"journal of the european economic association"), ("EJ", r"(?<!american )(?<!european )(?<!southern )\beconomic journal(?!:)"), ("JOLE", r"journal of labor economics"), ("JPubE", r"journal of public economics"),
+ ("JEEA", r"journal of the european economic association"), ("EJ", r"economic journal(?!:)"), ("JOLE", r"journal of labor economics"), ("JPubE", r"journal of public economics"),
  ("JDE", r"journal of development economics"), ("JIE", r"journal of international economics"), ("JME", r"journal of monetary economics"), ("JHE", r"journal of health economics"), ("RAND", r"rand journal"),
- ("JUE", r"journal of urban economics"), ("JHR", r"journal of human resources"), ("JEP", r"journal of economic perspectives"), ("JEL", r"journal of economic literature"), ("Science/Nature/PNAS", r"\bscience\b(?! (of|and))|\bnature\b|national academy of sciences")]
+ ("JUE", r"journal of urban economics"), ("JHR", r"journal of human resources"), ("JEP", r"journal of economic perspectives"), ("JEL", r"journal of economic literature"), ("Science/Nature/PNAS", r"(?:science|nature)(?=\s*(?:[,.(]|vol|$))|proceedings of the national academy of sciences")]
 rx = lambda L: [(k, re.compile(p, re.I)) for k, p in L]
-METHODS, REGIONS, JOURNALS = rx(METHODS), rx(REGIONS), rx(JOURNALS)
+METHODS, REGIONS = rx(METHODS), rx(REGIONS)
+# Tên tạp chí phải đứng ngay sau dấu câu, để "Management Science" không bị nhận là "Science"
+JOURNALS = [(k, re.compile(r"(?:^|[^\w\s&-]\s*|\b(?:in|forthcoming|as)\s+)(?:the\s+)?(?:" + p + ")", re.I)) for k, p in JOURNALS]
 
 def clean(t):
     t = re.sub(r"(\w)-(?:\\n)+(?=[a-z])", r"\1", t)          # nối từ bị ngắt dòng
@@ -80,9 +82,9 @@ def main():
     A, G = {}, {}; ix = lambda d, k: d.setdefault(k, len(d)); rows, ch = [], collections.defaultdict(dict)
     for i in ids:
         n = int(i[1:]); ab = abst.get(i, ""); text = title[i] + " " + ab; p = "; ".join(pub.get(i, []))
-        names = [x.strip() for v in auths.get(i, []) for x in re.split(r"\s*(?:,(?!\s*(?:Jr|Sr|II|III|IV)\b)|;|&| and )\s*", v) if x.strip()]
+        names = [x.strip() for v in auths.get(i, []) for x in re.split(r"\s*(?:,(?!\s*(?:Jr|Sr|II|III|IV)\b)|;|&|ⓡ| and )\s*", v) if x.strip()]
         bad = {"NULL", "PhD", "Ph.D.", "MD", "M.D.", "CNM", ""}; names = [x for x in names if x not in bad]
-        if not names: names = [x.strip() for x in re.split(r"\s*(?:,(?!\s*(?:Jr|Sr|II|III|IV)\b)|;|&| and )\s*", ref.get(i, "")) if x.strip() and x.strip() not in bad]
+        if not names: names = [x.strip() for x in re.split(r"\s*(?:,(?!\s*(?:Jr|Sr|II|III|IV)\b)|;|&|ⓡ| and )\s*", ref.get(i, "")) if x.strip() and x.strip() not in bad]
         j = next((k for k, r in JOURNALS if r.search(p)), "Khác" if p else "")
         rows.append([n, title[i], [ix(A, x) for x in dict.fromkeys(names)], month(date.get(i, "")), [ix(G, x) for x in prog.get(i, [])],
                      " ".join(sorted({x.strip().upper() for v in jel.get(i, []) for x in re.split(r"[,;\s]+", v) if x.strip()})),
