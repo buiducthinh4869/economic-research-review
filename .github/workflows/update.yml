@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Tải và xử lý
-        run: set -o pipefail; python3 scripts/fetch.py 2>&1 | tee db/log.txt
+        run: mkdir -p db; set -o pipefail; python3 scripts/fetch.py 2>&1 | tee db/log.txt
       - name: Lưu thay đổi
         if: always()
         run: |
