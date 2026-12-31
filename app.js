@@ -51,7 +51,8 @@ const views = {
     scene('city'); lead.innerHTML = `<div class="hero"><div><p class="kick">Số ${B.label.toLowerCase()}</p><h1>Tuyển chọn nghiên cứu kinh tế theo câu hỏi và thiết kế</h1><p>Năm nghiên cứu được chọn từ 25 working paper của NBER. Tiêu chí tuyển chọn là chất lượng của câu hỏi và thiết kế nghiên cứu, không phụ thuộc vào kết quả.</p></div></div>`; const how = `<ul class="how"><li><b>1. Câu hỏi và nhận dạng</b>Đọc bối cảnh, câu hỏi nghiên cứu và chiến lược nhận dạng.</li><li><b>2. Dự đoán</b>Ghi lại dự đoán của mình trước khi xem kết quả.</li><li><b>3. Kết quả và bài học</b>Đối chiếu dự đoán và rút ra bài học về thiết kế.</li></ul>`;
     const [f, ...r] = picks;
     main.innerHTML = `${how}<h2 class="sec">Năm nghiên cứu tuyển chọn</h2><a class="card feat" href="#${f.id}"><canvas data-scene="${f.id}" data-low="300" aria-hidden="true"></canvas><div>${meta(f)}<h2 class="q">${f.vt}</h2><p class="en">${f.t}</p><p class="rq"><b>Câu hỏi nghiên cứu</b>${m(f.q)}</p><p class="take"><b>Bài học về thiết kế</b>${D[f.id].lesson[0]}</p><span class="go">Đọc chi tiết</span></div></a>
-      <div class="grid">${r.map(p => `<a class="card" href="#${p.id}"><canvas data-scene="${p.id}" data-mode="full" data-play="hover" aria-hidden="true"></canvas>${meta(p)}<h2 class="q">${p.vt}</h2><p class="en">${p.t}</p><p class="rq"><b>Câu hỏi nghiên cứu</b>${m(p.q)}</p><p class="take"><b>Bài học về thiết kế</b>${D[p.id].lesson[0]}</p></a>`).join('')}</div>`;
+      <div class="grid">${r.map(p => `<a class="card" href="#${p.id}"><canvas data-scene="${p.id}" data-mode="full" data-play="hover" aria-hidden="true"></canvas>${meta(p)}<h2 class="q">${p.vt}</h2><p class="en">${p.t}</p><p class="rq"><b>Câu hỏi nghiên cứu</b>${m(p.q)}</p><p class="take"><b>Bài học về thiết kế</b>${D[p.id].lesson[0]}</p></a>`).join('')}</div><section class="new"><div class="nh"><h2 class="sec">Mới công bố</h2><a href="#kho">Mở kho nghiên cứu</a></div><div id="fresh"><p class="none">Đang tải…</p></div></section>`;
+    KHO.load().then(d => { const f = $('#fresh'); if (!f) return; f.innerHTML = d.papers.slice(0, 8).map(KHO.row).join(''); KHO.rows(f); }).catch(() => { const f = $('#fresh'); if (f) f.innerHTML = '<p class="none">Không tải được danh sách mới. Hãy tải lại trang.</p>'; });
   },
   'ca-dot': () => {
     const by = k => P.filter(p => verdict(p) === k);
@@ -68,6 +69,10 @@ const views = {
     $$('.filters>*').forEach(e => e.addEventListener('input', draw)); draw();
     $$('[data-j]').forEach(b => b.onclick = () => { $$('.filters>*').forEach(e => e.value = ''); draw(); const r = $('#r-' + b.dataset.j); r.open = true; r.scrollIntoView({ block: 'start' }); r.querySelector('summary').focus({ preventScroll: true }); });
   },
+  'kho': () => {
+    lead.innerHTML = `<h1>Kho nghiên cứu NBER</h1><p id="khon">Toàn bộ working paper của NBER từ năm 1973, cập nhật hằng tuần.</p>`;
+    KHO.render(main);
+  },
   'tieu-chi': () => {
     lead.innerHTML = `<h1>Tiêu chí đánh giá</h1><p>Đánh giá ưu tiên câu hỏi nghiên cứu, tiếp đến là thiết kế và lập luận. Kết quả nghiên cứu không được tính điểm.</p>`;
     const g = (h, d, l) => `<section class="crit"><div><h2>${h}</h2><p style="margin-top:12px">${m(d)}</p></div><ul>${l.map(([a, b, c]) => `<li><b>${a}</b>${m(b)}${c ? `<i>${c}</i>` : ''}</li>`).join('')}</ul></section>`;
@@ -81,6 +86,7 @@ const views = {
     const r = picks.filter(p => S[p.id]), g = r.filter(p => S[p.id].guess >= 0), hit = g.filter(p => S[p.id].guess === D[p.id].ans).length;
     lead.innerHTML = `<h1>Ghi chú đọc</h1><p>${g.length ? `Đã ghi ${g.length} dự đoán, trong đó ${hit} dự đoán trùng với kết quả nghiên cứu. ` : ''}Ghi chú được lưu trong trình duyệt của thiết bị này và không được gửi ra ngoài.</p>`;
     main.innerHTML = r.length ? `<div class="grid">${r.map(p => { const s = S[p.id], d = D[p.id]; return `<a class="card" href="#${p.id}"><h2 class="q">${p.vt}</h2><p class="hk">${[s.guess >= 0 ? 'Dự đoán: ' + d.opt[s.guess][0] : 'Không ghi dự đoán', s.guess >= 0 ? 'Kết quả: ' + d.opt[d.ans][0] : '', s.react >= 0 ? 'Đánh giá sau khi đọc: ' + REACT[s.react].toLowerCase() : ''].filter(Boolean).join('<br>')}</p>${s.note ? `<p class="take"><b>Ghi chú</b>${esc(s.note)}</p>` : ''}</a>`; }).join('')}</div>` : `<p>Chưa có ghi chú. <a href="#">Chọn một nghiên cứu</a> để bắt đầu.</p>`;
+    if (KHO.saved.size) { main.insertAdjacentHTML('beforeend', '<section class="new"><h2 class="sec">Danh sách đã lưu</h2><div id="fresh"><p class="none">Đang tải…</p></div></section>'); KHO.load().then(d => { const f = $('#fresh'); if (!f) return; f.innerHTML = d.papers.filter(p => KHO.saved.has(p.n)).map(KHO.row).join(''); KHO.rows(f); }); }
   }
 };
 
@@ -113,7 +119,7 @@ function paper(p) {
 }
 
 function route() {
-  const h = location.hash.slice(1); if (h === 'main') return;
+  const h = location.hash.slice(1).split('?')[0]; if (h === 'main') return;
   scene('city', false);
   const p = picks.find(x => x.id === h);
   p ? paper(p) : (views[h] || views[''])(); if (!p) wire();

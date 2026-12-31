@@ -5,7 +5,7 @@ Kết quả:
   db/index.json     mọi working paper, đủ cho tìm kiếm và lọc
   db/abs/<k>.json   abstract và thông tin công bố, chia theo nhóm 500 số
 """
-import json, re, sys, time, urllib.request, collections, datetime, pathlib
+import html, json, re, sys, time, urllib.request, collections, datetime, pathlib
 
 BASES = ["https://data.nber.org/nber_paper_chapter_metadata/tsv/", "https://www2.nber.org/wp_metadata/tsv/"]  # hai địa chỉ NBER công bố
 OUT = pathlib.Path(__file__).resolve().parent.parent / "db"
@@ -53,6 +53,11 @@ JOURNALS = [("AER", r"american economic review(?!: insights)|\baer\b(?!: insight
 rx = lambda L: [(k, re.compile(p, re.I)) for k, p in L]
 METHODS, REGIONS, JOURNALS = rx(METHODS), rx(REGIONS), rx(JOURNALS)
 
+def clean(t):
+    t = re.sub(r"(\w)-(?:\\n)+(?=[a-z])", r"\1", t)          # nối từ bị ngắt dòng
+    t = re.sub(r"(?:\\[nrt])+|\s+", " ", t)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"</?[a-zA-Z][^<>]*>", "", t))).strip()
+
 def multi(rows):
     d = collections.defaultdict(list)
     for r in rows:
@@ -67,15 +72,17 @@ def month(s):
     m = re.search(r"(19|20)\d\d", s); return int(m[0]) * 100 if m else 0
 
 def main():
-    title = {r[0]: r[1] for r in get("title.tsv")}; date = {r[0]: r[1] for r in get("date.tsv")}
-    abst = {r[0]: " ".join(r[1:]) for r in get("abs.tsv")}; auths = multi(get("auths.tsv")); prog = multi(get("prog.tsv")); jel = multi(get("jel.tsv"))
-    pub = multi(get("published.tsv"))
-    ids = sorted((i for i in title if re.fullmatch(r"w\d+", i)), key=lambda i: int(i[1:]))
+    title = {r[0]: clean(r[1]) for r in get("title.tsv")}; date = {r[0]: r[1] for r in get("date.tsv")}
+    abst = {r[0]: clean(" ".join(r[1:])) for r in get("abs.tsv")}; auths = multi(get("auths.tsv")); prog = multi(get("prog.tsv")); jel = multi(get("jel.tsv"))
+    pub = multi([[r[0], clean(r[1])] for r in get("published.tsv")]); ref = {r[0]: r[1] for r in get("ref.tsv")}
+    ids = sorted((i for i in title if re.fullmatch(r"w\d+", i) and i != "w0000"), key=lambda i: int(i[1:]))
     if len(ids) < 30000: raise SystemExit(f"Dữ liệu bất thường: chỉ có {len(ids)} paper")
     A, G = {}, {}; ix = lambda d, k: d.setdefault(k, len(d)); rows, ch = [], collections.defaultdict(dict)
     for i in ids:
         n = int(i[1:]); ab = abst.get(i, ""); text = title[i] + " " + ab; p = "; ".join(pub.get(i, []))
         names = [x.strip() for v in auths.get(i, []) for x in re.split(r"\s*(?:,(?!\s*(?:Jr|Sr|II|III|IV)\b)|;|&| and )\s*", v) if x.strip()]
+        bad = {"NULL", "PhD", "Ph.D.", "MD", "M.D.", "CNM", ""}; names = [x for x in names if x not in bad]
+        if not names: names = [x.strip() for x in re.split(r"\s*(?:,(?!\s*(?:Jr|Sr|II|III|IV)\b)|;|&| and )\s*", ref.get(i, "")) if x.strip() and x.strip() not in bad]
         j = next((k for k, r in JOURNALS if r.search(p)), "Khác" if p else "")
         rows.append([n, title[i], [ix(A, x) for x in dict.fromkeys(names)], month(date.get(i, "")), [ix(G, x) for x in prog.get(i, [])],
                      " ".join(sorted({x.strip().upper() for v in jel.get(i, []) for x in re.split(r"[,;\s]+", v) if x.strip()})),
@@ -85,5 +92,5 @@ def main():
     dump = lambda f, o: f.write_text(json.dumps(o, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     dump(OUT / "index.json", {"updated": datetime.date.today().isoformat(), "authors": list(A), "programs": list(G), "papers": rows})
     for k, v in ch.items(): dump(OUT / "abs" / f"{k}.json", v)
-    print(len(rows), "paper;", len(A), "tác giả; chương trình:", list(G)); print("không rõ ngày:", sum(not r[3] for r in rows), "không abstract:", sum(1 for i in ids if not abst.get(i)))
+    print("không tác giả:", [r[0] for r in rows if not r[2]][-12:], sum(not r[2] for r in rows)); print(len(rows), "paper;", len(A), "tác giả; chương trình:", list(G)); print("không rõ ngày:", sum(not r[3] for r in rows), "không abstract:", sum(1 for i in ids if not abst.get(i)))
 main()
