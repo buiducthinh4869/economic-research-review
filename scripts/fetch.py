@@ -1,23 +1,23 @@
 """Tải metadata chính thức của NBER và tạo dữ liệu cho website.
 
-Nguồn: http://data.nber.org/nber_paper_chapter_metadata/tsv/ (NBER cập nhật hằng tuần).
+Nguồn: https://data.nber.org/nber_paper_chapter_metadata/tsv/ (NBER cập nhật hằng tuần).
 Kết quả:
   db/index.json     mọi working paper, đủ cho tìm kiếm và lọc
   db/abs/<k>.json   abstract và thông tin công bố, chia theo nhóm 500 số
 """
 import json, re, sys, time, urllib.request, collections, datetime, pathlib
 
-BASE = "http://data.nber.org/nber_paper_chapter_metadata/tsv/"
+BASES = ["https://data.nber.org/nber_paper_chapter_metadata/tsv/", "https://www2.nber.org/wp_metadata/tsv/"]  # hai địa chỉ NBER công bố
 OUT = pathlib.Path(__file__).resolve().parent.parent / "db"
 
 def get(name):
     for k in range(4):
         try:
-            q = urllib.request.Request(BASE + name, headers={"User-Agent": "economic-research-review (GitHub Actions, weekly)"})
+            q = urllib.request.Request(BASES[k % 2] + name, headers={"User-Agent": "economic-research-review (GitHub Actions, weekly)"})
             raw = urllib.request.urlopen(q, timeout=120).read()
             break
         except Exception as e:
-            print(name, "lần", k + 1, e, file=sys.stderr); time.sleep(8 * (k + 1))
+            print(BASES[k % 2] + name, "lần", k + 1, e, (e.read(300) if hasattr(e, "read") else ""), file=sys.stderr); time.sleep(8 * (k + 1))
     else:
         raise SystemExit("Không tải được " + name)
     try: t = raw.decode("utf-8")
