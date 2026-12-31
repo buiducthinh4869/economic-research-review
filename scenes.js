@@ -14,7 +14,7 @@ const haze = (c, x, y, r, rgb, a) => { const g = c.createRadialGradient(x, y, 0,
 const grid = (c, w, h, rgb, a, s = 34) => { c.strokeStyle = `rgba(${rgb},${a})`; c.lineWidth = 1; c.beginPath(); for (let x = .5; x < w; x += s) { c.moveTo(x, 0); c.lineTo(x, h); } for (let y = .5; y < h; y += s) { c.moveTo(0, y); c.lineTo(w, y); } c.stroke(); };
 const GOLD = '255,196,72', CYAN = '96,205,255', WARM = '255,176,96', ROSE = '255,132,150', MINT = '120,235,200';
 
-const WORDS = [['KỲ VỌNG',9],['CÂU HỎI',10],['THUẾ QUAN',6],['DI TRUYỀN',6],['PHÚC LỢI',7],['THIẾT KẾ',8],['TĂNG TRƯỞNG',7],['CƠ CHẾ',7],['LAO ĐỘNG',6],['CÀ PHÊ',4],['RDD',5],['MEDICARE',4],['CARBON',4],['TÍN DỤNG',4],['LẠM PHÁT',5],['TỶ GIÁ',4],['CÔNG ĐOÀN',3],['ĐỔI MỚI',5],['NÔNG DÂN',4],['THEORY',5],['DID',4],['IV',4],['RCT',5],['HÔN NHÂN',3],['AI',5],['TRUNG GIAN',4],['LƯƠNG TỐI THIỂU',5],['MÔI TRƯỜNG',4],['THỦ TỤC',4],['QUỐC HỘI',3],['ĐỒNG TIỀN',3],['ĐIỆN',3],['DỮ LIỆU',5],['ĐỐI CHỨNG',5],['RỦI RO',3],['CHẤT LƯỢNG',4],['NỖ LỰC',4],['GIA ĐÌNH',4],['DỰ BÁO',3],['STARTUP',3]];
+const WORDS = [['KỲ VỌNG',9],['CÂU HỎI',10],['THUẾ QUAN',6],['DI TRUYỀN',6],['PHÚC LỢI',7],['THIẾT KẾ',8],['TĂNG TRƯỞNG',7],['CƠ CHẾ',7],['LAO ĐỘNG',6],['CÀ PHÊ',4],['NHẬN DẠNG',6],['MEDICARE',4],['CARBON',4],['TÍN DỤNG',4],['LẠM PHÁT',5],['TỶ GIÁ',4],['CÔNG ĐOÀN',3],['ĐỔI MỚI',5],['NÔNG DÂN',4],['LÝ THUYẾT',5],['THÍ NGHIỆM',5],['ĐO LƯỜNG',4],['HÔN NHÂN',3],['AI',5],['TRUNG GIAN',4],['LƯƠNG TỐI THIỂU',5],['MÔI TRƯỜNG',4],['THỦ TỤC',4],['ĐỒNG TIỀN',3],['DỮ LIỆU',5],['ĐỐI CHỨNG',5],['RỦI RO',3],['CHẤT LƯỢNG',4],['NỖ LỰC',4],['GIA ĐÌNH',4],['DỰ BÁO',3],['KHỞI NGHIỆP',3]];
 
 function skyline(c, w, y0, r, hmin, hmax, body, lit, alpha) {
   let x = -10; const tw = [];

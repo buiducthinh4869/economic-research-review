@@ -191,3 +191,27 @@ main{padding-top:0}main>*:first-child:not(.how){margin-top:clamp(32px,5vw,60px)}
 header.cover #lead{padding-bottom:210px;min-height:0;justify-content:flex-start}header.cover.tall #lead{padding-bottom:318px;min-height:0}
 .feat{padding:26px 22px 316px}.feat>div{min-height:0}.feat::after{background:linear-gradient(rgba(14,7,28,.78),rgba(14,7,28,.55) 55%,transparent 80%)}}
 @media(max-width:680px){.how{grid-template-columns:minmax(0,1fr);gap:16px}.how li{padding-bottom:0}}
+
+/* Trình bày học thuật */
+.kick{font-size:.95rem!important;margin:0 0 14px!important;color:var(--cover);font-weight:600}
+header.cover #lead h1{font-size:clamp(2rem,4.3vw,3.15rem);line-height:1.16}
+.rqh{font:500 clamp(1.12rem,1.9vw,1.32rem)/1.5 SourceSerif,Georgia,serif!important;margin-top:22px!important}
+.rqh b,.rq b{display:block;font:600 .92rem/1.5 BeVietnam,sans-serif;margin-bottom:3px}
+.rqh b{color:#c9d3ea}.by em{font-family:SourceSerif,Georgia,serif;font-size:1.06rem}
+.sec{padding-top:8px;margin-bottom:24px;font-size:clamp(1.6rem,3vw,2.1rem)}
+.en{font:italic 400 1.04rem/1.45 SourceSerif,Georgia,serif;color:var(--soft);margin:10px 0 16px}.feat .en{color:#ddd3ea}
+.rq{font:500 1.12rem/1.5 SourceSerif,Georgia,serif;margin-bottom:18px}.rq b{color:var(--soft)}.feat .rq b{color:#ddd3ea}
+.feat .q{font-size:clamp(1.6rem,3vw,2.2rem)}.feat .go{margin-top:20px}
+.grid .q{font-size:clamp(1.35rem,2.2vw,1.6rem)}
+.row .q{font-weight:600}.row small.en{margin:4px 0 0;font-size:1rem}.rq2{display:block;margin-top:10px;font-size:1rem;line-height:1.6}
+.art h2{padding-bottom:12px;border-bottom:2px solid var(--ink)}#q .quick{border-top:0}#gs h2{margin-bottom:18px}
+.sub{font-size:1.35rem;margin:36px 0 10px}.res .sub:first-child{margin-top:0}
+.lesson h2{border-color:rgba(255,255,255,.35)}.lesson h3{font-size:1.3rem;margin:4px 0 10px;color:var(--cover)}
+.toc{width:210px}.art{grid-template-columns:210px minmax(0,740px)}
+.lbl{font-weight:600;margin-bottom:8px}.pager small{display:block;font:400 .9rem BeVietnam,sans-serif;color:var(--soft)}.pager a{text-decoration:none}.pager a:hover{text-decoration:underline}
+.eqr span{font-size:.86rem}
+@media(max-width:900px){.art{grid-template-columns:minmax(0,1fr)}}
+
+.art h2{border-bottom:0;padding-bottom:0;margin-bottom:8px;border-top:2px solid var(--ink);padding-top:18px}
+.art .lesson h2{border-top:0;padding-top:0}.hsub{font:500 1.2rem/1.45 SourceSerif,Georgia,serif;color:var(--soft);margin-bottom:20px;text-wrap:balance}
+#gs legend{width:100%}#gs h2{margin-bottom:12px}#q h2{margin-bottom:4px}.cap{font-size:1.15rem;margin:0 0 14px}
